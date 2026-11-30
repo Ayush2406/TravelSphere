@@ -36,6 +36,16 @@ Worked on preparing the **prototype report**, documenting the project's current 
 
 Also contributed to and assisted the team with **backend coding**, helping understand and implement backend functionality and its interaction with the frontend and database.
 
-## Current Progress
+## Final Project Completion — 30 November–1 December 2026
 
-Contributed to the project proposal, system understanding, documentation, software design diagrams, and backend development. Completed the **Use Case Diagrams, DFDs, ER Diagram, L2 DFD, and Activity Diagram**, and worked on the **prototype report**. Also contributed to **backend coding** and understanding the integration between the frontend, backend, and database. The current prototype includes working functionality for **user registration, login, profile editing, viewing other user profiles, destination viewing, and travel posts**.
+During final project completion, I worked on preparing and polishing the remaining software engineering deliverables for TravelSphere:
+
+- Prepared the **class diagram, collaboration (communication) diagram, sequence diagram, and deployment diagram** as PNG files. Refined diagram layouts to correct overlapping labels, title placement, and the deployment diagram's Internet cloud symbol.
+- Added and documented **destination search and popularity test cases**, including case-insensitive country search, whitespace-only search, no-match behavior, deterministic ordering for tied popularity, and invalid limit validation. The report distinguishes automated test coverage from manual checks that were not recorded as executed.
+- Completed the **Gantt chart** from the original team schedule by marking all 31 tasks as 100% complete, retaining the original owners and planned dates, and recording the project completion date as 30 November 2026. Delivered editable Excel and PDF versions.
+- Prepared the **final LaTeX project report** using the provided reference report's academic structure. Included project diagrams and the Gantt chart, and packaged the source together with its figure assets in a ZIP file.
+- Also helped my project partner a little with **deployment-related work**.
+
+## Final Progress
+
+Contributed to the project proposal, requirements, backend collaboration, software design diagrams, and project documentation. The project and its final documentation package are complete. The implemented application includes user registration and authentication, profile management, destination-linked travel posts, destination discovery, follows, a personalized feed, likes, comments, saved posts, notifications, and image upload support. Future ideas such as trip itineraries and travel alerts remain outside the completed MVP scope.
