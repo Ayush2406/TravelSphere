@@ -17,7 +17,7 @@ export default function ProtectedRoute() {
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
-        <p style={{ color: '#555', fontSize: '1rem' }}>Loading…</p>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '1rem' }}>Loading…</p>
       </div>
     );
   }

@@ -3,9 +3,9 @@
   min-height: 100svh;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse at 76% 44%, rgba(212, 202, 177, 0.22), transparent 38%),
-    #f5f2ea;
-  color: #1b211d;
+    radial-gradient(ellipse at 76% 44%, rgba(83, 98, 70, 0.2), transparent 42%),
+    var(--bg-canvas);
+  color: var(--text-primary);
 }
 
 .travel-login-shell {
@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-bottom: 1px solid rgba(23, 27, 24, 0.15);
+  border-bottom: 1px solid var(--border-fine);
 }
 
 .travel-login-brand {
@@ -32,23 +32,18 @@
   min-height: 44px;
   align-items: center;
   gap: 12px;
-  color: #1b211d;
+  color: var(--text-primary);
   font: 800 0.72rem/1 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   letter-spacing: 0.18em;
   text-decoration: none;
 }
 
 .travel-login-brand-mark {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  place-items: center;
-  border-radius: 50%;
-  background: #24332b;
-  color: #f5f2ea;
-  font: 500 1.05rem/1 var(--font-display, Georgia, serif);
-  letter-spacing: 0;
+  display: block;
+  width: 38px;
+  height: 32px;
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
 .travel-login-header-note,
@@ -60,7 +55,7 @@
   text-transform: uppercase;
 }
 
-.travel-login-header-note { color: #7a7d72; }
+.travel-login-header-note { color: var(--text-muted); }
 
 .travel-login-main {
   display: grid;
@@ -92,33 +87,33 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 25px;
-  color: #77796f;
+  color: var(--text-muted);
 }
 
 .travel-login-eyebrow > span {
   width: 27px;
   height: 1px;
   flex: 0 0 27px;
-  background: #b28d5d;
+  background: var(--accent-gold);
 }
 
 .travel-login-copy h1 {
   max-width: 740px;
   margin: 0;
-  color: #1b211d;
+  color: var(--text-primary);
   font: 500 clamp(3.7rem, 6.4vw, 6.7rem)/0.94 var(--font-display, 'Playfair Display', Georgia, serif);
   letter-spacing: -0.072em;
 }
 
 .travel-login-copy h1 em {
-  color: #657460;
+  color: var(--accent-sage);
   font-weight: 400;
 }
 
 .travel-login-description {
   max-width: 520px;
   margin-top: 24px;
-  color: #666a60;
+  color: var(--text-secondary);
   font: 400 clamp(1.02rem, 1.35vw, 1.18rem)/1.75 var(--font-display, 'Playfair Display', Georgia, serif);
 }
 
@@ -135,45 +130,45 @@
 
 .travel-login-ring {
   position: absolute;
-  border: 1px solid rgba(68, 83, 68, 0.25);
+  border: 1px solid rgba(205, 211, 186, 0.2);
   border-radius: 50%;
 }
 
 .travel-login-ring--outer { inset: 1%; }
-.travel-login-ring--middle { inset: 15%; border-color: rgba(68, 83, 68, 0.31); }
-.travel-login-ring--inner { inset: 29%; border-color: rgba(68, 83, 68, 0.2); }
+.travel-login-ring--middle { inset: 15%; border-color: rgba(205, 211, 186, 0.28); }
+.travel-login-ring--inner { inset: 29%; border-color: rgba(205, 211, 186, 0.18); }
 
 .travel-login-marker {
   position: absolute;
   display: block;
   width: 10px;
   height: 10px;
-  border: 2px solid #f5f2ea;
+  border: 2px solid var(--bg-canvas);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(68, 83, 68, 0.34);
+  box-shadow: 0 0 0 1px rgba(205, 211, 186, 0.3);
 }
 
-.travel-login-marker--gold { top: 13%; right: 18%; background: #b28d5d; }
-.travel-login-marker--sage { bottom: 16%; left: 9%; background: #657460; }
-.travel-login-marker--small { top: 20%; left: 1%; width: 7px; height: 7px; background: #b28d5d; }
+.travel-login-marker--gold { top: 13%; right: 18%; background: var(--accent-gold); }
+.travel-login-marker--sage { bottom: 16%; left: 9%; background: var(--accent-sage); }
+.travel-login-marker--small { top: 20%; left: 1%; width: 7px; height: 7px; background: var(--accent-gold); }
 
 .travel-login-orbit-core {
   position: absolute;
   inset: 34%;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(68, 83, 68, 0.28);
+  border: 1px solid rgba(205, 211, 186, 0.24);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #8e9a82, #455747 72%);
-  box-shadow: 0 22px 58px rgba(44, 58, 46, 0.16);
-  color: #f5f2ea;
+  background: radial-gradient(circle at 35% 30%, #687454, #303a2a 72%);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.32);
+  color: var(--color-ivory);
   font: italic 400 clamp(2rem, 3vw, 2.8rem)/1 var(--font-display, Georgia, serif);
 }
 
 .travel-login-orbit-caption {
   position: absolute;
   left: 50%;
-  color: #7d806f;
+  color: var(--text-muted);
   font: 700 0.54rem/1 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   letter-spacing: 0.2em;
   transform: translateX(-50%);
@@ -187,19 +182,19 @@
   max-width: 520px;
   justify-self: end;
   padding: 38px 0 40px clamp(38px, 4.5vw, 68px);
-  border-left: 1px solid rgba(23, 27, 24, 0.16);
+  border-left: 1px solid var(--border-fine);
 }
 
 .travel-login-form-heading { margin-bottom: 30px; }
 
 .travel-login-form-eyebrow {
   margin-bottom: 14px;
-  color: #9a7b50;
+  color: var(--accent-gold);
 }
 
 .travel-login-form-heading h2 {
   margin: 0;
-  color: #24332b;
+  color: var(--text-primary);
   font: 500 clamp(2.55rem, 3.3vw, 3.5rem)/1.03 var(--font-display, 'Playfair Display', Georgia, serif);
   letter-spacing: -0.055em;
 }
@@ -207,7 +202,7 @@
 .travel-login-form-heading > p:last-child {
   max-width: 420px;
   margin-top: 14px;
-  color: #72746b;
+  color: var(--text-secondary);
   font: 400 0.92rem/1.7 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
 }
 
@@ -217,9 +212,9 @@
   gap: 10px;
   margin: 0 0 22px;
   padding: 12px 14px;
-  border: 1px solid rgba(155, 74, 56, 0.25);
-  background: #f4e9e3;
-  color: #813d30;
+  border: 1px solid rgba(223, 160, 139, 0.34);
+  background: var(--danger-subtle);
+  color: var(--danger);
   font: 600 0.82rem/1.5 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
 }
 
@@ -239,7 +234,7 @@
 .travel-login-field { display: grid; gap: 8px; }
 
 .travel-login-field label {
-  color: #555c52;
+  color: var(--text-secondary);
   font: 700 0.68rem/1.4 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -249,27 +244,27 @@
   width: 100%;
   min-height: 56px;
   padding: 0.9rem 1rem;
-  border: 1px solid #d4d0c4;
+  border: 1px solid var(--border-fine);
   border-radius: 2px;
   outline: none;
-  background: rgba(250, 248, 242, 0.68);
-  color: #26332b;
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
   font: 500 0.92rem/1.4 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
-.travel-login-field input::placeholder { color: #9a9b92; font-weight: 400; }
+.travel-login-field input::placeholder { color: var(--text-muted); font-weight: 400; }
 
-.travel-login-field input:hover { border-color: #aaa995; }
+.travel-login-field input:hover { border-color: var(--border-strong); }
 
 .travel-login-field input:focus {
-  border-color: #455747;
-  background: rgba(255, 254, 249, 0.82);
-  box-shadow: 0 0 0 3px rgba(69, 87, 71, 0.11);
+  border-color: var(--accent-sage);
+  background: var(--bg-surface-hover);
+  box-shadow: 0 0 0 3px rgba(169, 179, 152, 0.12);
 }
 
 .travel-login-field input:focus-visible {
-  outline: 2px solid #b28d5d;
+  outline: 2px solid var(--accent-gold);
   outline-offset: 3px;
 }
 
@@ -282,10 +277,10 @@
   gap: 16px;
   margin-top: 6px;
   padding: 0 20px;
-  border: 1px solid #293b30;
+  border: 1px solid var(--accent-forest);
   border-radius: 2px;
-  background: #293b30;
-  color: #f5f2ea;
+  background: var(--accent-forest);
+  color: var(--color-ivory);
   cursor: pointer;
   font: 800 0.7rem/1 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   letter-spacing: 0.16em;
@@ -293,14 +288,14 @@
 }
 
 .travel-login-submit:hover:not(:disabled) {
-  border-color: #455747;
-  background: #455747;
+  border-color: var(--accent-forest-hover);
+  background: var(--accent-forest-hover);
 }
 
 .travel-login-submit:disabled { cursor: wait; opacity: 0.72; }
 
 .travel-login-submit:focus-visible {
-  outline: 2px solid #a37a49;
+  outline: 2px solid var(--accent-gold);
   outline-offset: 4px;
 }
 
@@ -309,8 +304,8 @@
 .travel-login-spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(245, 242, 234, 0.45);
-  border-top-color: #f5f2ea;
+  border: 2px solid rgba(245, 240, 228, 0.45);
+  border-top-color: var(--color-ivory);
   border-radius: 50%;
   animation: travel-login-spin 0.8s linear infinite;
 }
@@ -320,8 +315,8 @@
 .travel-login-register {
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid rgba(23, 27, 24, 0.13);
-  color: #72746b;
+  border-top: 1px solid var(--border-fine);
+  color: var(--text-secondary);
   font: 400 0.82rem/1.6 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
 }
 
@@ -329,14 +324,14 @@
   display: inline-flex;
   min-height: 40px;
   align-items: center;
-  color: #293b30;
+  color: var(--accent-sage);
   font-weight: 800;
   text-decoration: underline;
-  text-decoration-color: rgba(41, 59, 48, 0.38);
+  text-decoration-color: rgba(169, 179, 152, 0.5);
   text-underline-offset: 4px;
 }
 
-.travel-login-register a:hover { color: #657460; text-decoration-color: currentColor; }
+.travel-login-register a:hover { color: var(--color-ivory); text-decoration-color: currentColor; }
 
 .travel-login-footer {
   display: flex;
@@ -344,22 +339,22 @@
   align-items: center;
   justify-content: center;
   gap: clamp(12px, 3vw, 38px);
-  border-top: 1px solid rgba(23, 27, 24, 0.15);
-  color: #858679;
+  border-top: 1px solid var(--border-fine);
+  color: var(--text-muted);
   font-size: 0.57rem;
   text-align: center;
 }
 
-.travel-login-footer i { width: 3px; height: 3px; border-radius: 50%; background: #b28d5d; }
+.travel-login-footer i { width: 3px; height: 3px; border-radius: 50%; background: var(--accent-gold); }
 
 .travel-login-brand:focus-visible,
 .travel-login-register a:focus-visible {
-  outline: 2px solid #a37a49;
+  outline: 2px solid var(--accent-gold);
   outline-offset: 4px;
 }
 
 .travel-login-main[tabindex="-1"]:focus-visible {
-  outline: 2px solid #a37a49;
+  outline: 2px solid var(--accent-gold);
   outline-offset: 5px;
 }
 
@@ -390,8 +385,8 @@
     order: 2;
     max-width: none;
     padding: 30px 0 26px;
-    border-top: 1px solid rgba(23, 27, 24, 0.16);
-    border-bottom: 1px solid rgba(23, 27, 24, 0.16);
+    border-top: 1px solid var(--border-fine);
+    border-bottom: 1px solid var(--border-fine);
     border-left: 0;
   }
   .travel-login-orbit {
@@ -409,7 +404,7 @@
   .travel-login-shell { padding: 0 22px; }
   .travel-login-header { min-height: 72px; }
   .travel-login-brand { gap: 9px; font-size: 0.62rem; letter-spacing: 0.14em; }
-  .travel-login-brand-mark { width: 30px; height: 30px; flex-basis: 30px; }
+  .travel-login-brand-mark { width: 32px; height: 27px; }
   .travel-login-header-note { max-width: 120px; font-size: 0.48rem; letter-spacing: 0.11em; text-align: right; }
   .travel-login-main { gap: 20px; padding: 42px 0 30px; }
   .travel-login-eyebrow { gap: 9px; margin-bottom: 20px; font-size: 0.53rem; letter-spacing: 0.13em; }
@@ -439,7 +434,7 @@
   .travel-login-submit { transition-duration: 0.01ms; }
   .travel-login-spinner {
     animation: none;
-    border-color: rgba(245, 242, 234, 0.65);
-    border-top-color: #f5f2ea;
+    border-color: rgba(245, 240, 228, 0.65);
+    border-top-color: var(--color-ivory);
   }
 }

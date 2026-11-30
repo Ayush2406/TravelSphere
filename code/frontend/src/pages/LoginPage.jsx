@@ -59,7 +59,7 @@ export default function LoginPage() {
       <div className="travel-login-shell">
         <motion.header className="travel-login-header" {...enter(0)}>
           <Link to="/" className="travel-login-brand" aria-label="Travel Sphere home">
-            <span className="travel-login-brand-mark" aria-hidden="true">T</span>
+            <img className="travel-login-brand-mark" src="/assets/travel-sphere-mark-ivory.svg" alt="" />
             <span>TRAVEL SPHERE</span>
           </Link>
           <span className="travel-login-header-note">PLAN · PROTECT · SAVE · DISCOVER</span>
