@@ -13,7 +13,7 @@ export default function IntroLanding({ onExplore, onLogin, onCreateAccount }) {
     <main className="intro-landing-page">
       <header className="intro-landing-header">
         <a className="intro-landing-brand" href="#welcome" aria-label="Travel Sphere home">
-          <span className="intro-landing-brand-mark" aria-hidden="true">T</span>
+          <img className="intro-landing-brand-mark" src="/assets/travel-sphere-mark-ivory.svg" alt="" />
           <span>TRAVEL SPHERE</span>
         </a>
         <span className="intro-landing-edition">A COMMUNITY FOR THE CURIOUS</span>

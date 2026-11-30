@@ -88,13 +88,7 @@ export default function RegisterPage() {
         {/* Brand header */}
         <div className="auth-brand-section">
           <Link to="/" className="auth-brand-logo">
-            <span className="auth-brand-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-                <path d="M2 12h20"></path>
-              </svg>
-            </span>
+            <img className="auth-brand-icon" src="/assets/travel-sphere-mark-ivory.svg" alt="" />
             <span className="auth-brand-title">Travel Sphere</span>
           </Link>
           <span className="auth-badge">Start your journey</span>

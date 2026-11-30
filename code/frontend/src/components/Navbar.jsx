@@ -47,7 +47,7 @@ export default function Navbar() {
       <div className="editorial-nav-container">
         {/* Brand */}
         <Link to="/" className="editorial-brand" onClick={closeMenu}>
-          <span className="brand-dot" />
+          <img className="brand-mark" src="/assets/travel-sphere-mark-ivory.svg" alt="" />
           <span className="brand-name">TRAVEL SPHERE</span>
         </Link>
 

@@ -37,7 +37,7 @@ export default function FeedPage() {
       const res = await getFeed(0, 20);
       setItems(res.data.items ?? []);
       setTotal(res.data.total ?? 0);
-      if ((res.data.total ?? 0) === 0) await loadSuggestions();
+      loadSuggestions();
     } catch (err) {
       setError(formatError(err, 'Unable to load your travel feed. Please verify the backend is running.'));
     } finally {
@@ -96,8 +96,21 @@ export default function FeedPage() {
       <Navbar />
 
       <main className="page-container feed-page">
-        {/* Welcome Context Banner */}
-        <section className="feed-hero-banner">
+        <div className="feed-layout">
+          <aside className="feed-sidebar feed-sidebar-left" aria-label="Travel Sphere shortcuts">
+            <p className="feed-sidebar-kicker">TRAVEL SPHERE</p>
+            <nav className="feed-shortcut-list" aria-label="Travel shortcuts">
+              <Link to="/feed" className="feed-shortcut-link is-current">Your feed</Link>
+              <Link to="/explore" className="feed-shortcut-link">Explore stories</Link>
+              <Link to="/create-post" className="feed-shortcut-link">Share a story</Link>
+              <Link to="/saved" className="feed-shortcut-link">Saved stories</Link>
+              {user?.id && <Link to={`/profile/${user.id}`} className="feed-shortcut-link">Your profile</Link>}
+            </nav>
+          </aside>
+
+          <section className="feed-main-column" aria-label="Travel stories feed">
+            {/* Welcome Context Banner */}
+            <section className="feed-hero-banner">
           <div className="feed-hero-badge">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -123,11 +136,11 @@ export default function FeedPage() {
               <span>Explore All</span>
             </Link>
           </div>
-        </section>
+            </section>
 
-        {/* Loading State: Skeletons */}
-        {loading && (
-          <div className="skeleton-feed">
+            {/* Loading State: Skeletons */}
+            {loading && (
+              <div className="skeleton-feed">
             {[1, 2, 3].map((n) => (
               <div key={n} className="skeleton-card">
                 <div className="skeleton-header">
@@ -144,12 +157,12 @@ export default function FeedPage() {
                 </div>
               </div>
             ))}
-          </div>
-        )}
+              </div>
+            )}
 
-        {/* Error State */}
-        {error && !loading && (
-          <div className="state-card error-card">
+            {/* Error State */}
+            {error && !loading && (
+              <div className="state-card error-card">
             <div className="state-icon error-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -162,12 +175,12 @@ export default function FeedPage() {
             <button onClick={loadFeed} className="btn-secondary-sm">
               Try Again
             </button>
-          </div>
-        )}
+              </div>
+            )}
 
-        {/* Empty State */}
-        {!loading && !error && items.length === 0 && (
-          <div className="state-card empty-card">
+            {/* Empty State */}
+            {!loading && !error && items.length === 0 && (
+              <div className="state-card empty-card">
             <div className="state-icon">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -185,58 +198,12 @@ export default function FeedPage() {
                 Post Your Own Journey
               </Link>
             </div>
-          </div>
-        )}
-
-        {!loading && !error && items.length === 0 && (
-          <section className="suggested-travelers-panel">
-            <div className="suggested-travelers-heading">
-              <span className="feed-hero-badge">START YOUR CIRCLE</span>
-              <h2>Suggested travelers</h2>
-              <p>Meet explorers whose stories can shape your next journey.</p>
-            </div>
-            {suggestionsLoading && <p className="state-empty-subtle">Finding travelers…</p>}
-            {suggestionsError && (
-              <div className="state-empty-subtle" role="alert">
-                <p>{suggestionsError}</p>
-                <button type="button" className="btn-secondary-sm" onClick={loadSuggestions}>Retry</button>
               </div>
             )}
-            {!suggestionsLoading && !suggestionsError && suggestions.length === 0 && (
-              <p className="state-empty-subtle">No traveler suggestions yet. Check back soon.</p>
-            )}
-            {!suggestionsLoading && !suggestionsError && suggestions.length > 0 && (
-              <div className="suggested-travelers-list">
-                {suggestions.map((traveler) => {
-                  const initial = (traveler.full_name || traveler.username || '?')[0].toUpperCase();
-                  return (
-                    <article className="suggested-traveler-row" key={traveler.id}>
-                      <Link to={`/profile/${traveler.id}`} className="suggested-traveler-profile">
-                        <Avatar src={traveler.profile_picture_url} alt={traveler.username} initials={initial} />
-                        <span>
-                          <strong>{traveler.full_name || traveler.username}</strong>
-                          <small>@{traveler.username}</small>
-                        </span>
-                      </Link>
-                      {Number.isFinite(traveler.mutual_count) && traveler.mutual_count > 0 && (
-                        <span className="suggested-mutual-count">{traveler.mutual_count} mutual {traveler.mutual_count === 1 ? 'connection' : 'connections'}</span>
-                      )}
-                      <FollowButton
-                        userId={traveler.id}
-                        isMe={traveler.is_me}
-                        initialIsFollowing={traveler.is_following}
-                      />
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </section>
-        )}
 
-        {/* Feed Posts */}
-        {!loading && !error && items.length > 0 && (
-          <div className="post-list">
+            {/* Feed Posts */}
+            {!loading && !error && items.length > 0 && (
+              <div className="post-list">
             {items.map((post) => (
               <PostCard
                 key={post.id}
@@ -245,23 +212,71 @@ export default function FeedPage() {
                 onDelete={handleDelete}
               />
             ))}
-          </div>
-        )}
+              </div>
+            )}
 
-        {!loading && !error && moreError && (
-          <div className="state-empty-subtle" role="alert">
-            <p>{moreError}</p>
-            <button type="button" className="btn-secondary-sm" onClick={loadMore} disabled={moreLoading}>Retry</button>
-          </div>
-        )}
+            {!loading && !error && moreError && (
+              <div className="state-empty-subtle" role="alert">
+                <p>{moreError}</p>
+                <button type="button" className="btn-secondary-sm" onClick={loadMore} disabled={moreLoading}>Retry</button>
+              </div>
+            )}
 
-        {!loading && !error && !moreError && items.length > 0 && items.length < total && (
-          <div className="load-more-row">
-            <button type="button" className="btn-secondary-sm" onClick={loadMore} disabled={moreLoading}>
-              {moreLoading ? 'Loading…' : 'Load more stories'}
-            </button>
-          </div>
-        )}
+            {!loading && !error && !moreError && items.length > 0 && items.length < total && (
+              <div className="load-more-row">
+                <button type="button" className="btn-secondary-sm" onClick={loadMore} disabled={moreLoading}>
+                  {moreLoading ? 'Loading…' : 'Load more stories'}
+                </button>
+              </div>
+            )}
+          </section>
+
+          <aside className="feed-sidebar feed-sidebar-right" aria-label="Suggested travelers">
+            <section className="suggested-travelers-panel">
+              <div className="suggested-travelers-heading">
+                <span className="feed-hero-badge">START YOUR CIRCLE</span>
+                <h2>Suggested travelers</h2>
+                <p>Meet explorers whose stories can shape your next journey.</p>
+              </div>
+              {suggestionsLoading && <p className="state-empty-subtle">Finding travelers…</p>}
+              {suggestionsError && (
+                <div className="state-empty-subtle" role="alert">
+                  <p>{suggestionsError}</p>
+                  <button type="button" className="btn-secondary-sm" onClick={loadSuggestions}>Retry</button>
+                </div>
+              )}
+              {!suggestionsLoading && !suggestionsError && suggestions.length === 0 && (
+                <p className="state-empty-subtle">No traveler suggestions yet. Check back soon.</p>
+              )}
+              {!suggestionsLoading && !suggestionsError && suggestions.length > 0 && (
+                <div className="suggested-travelers-list">
+                  {suggestions.map((traveler) => {
+                    const initial = (traveler.full_name || traveler.username || '?')[0].toUpperCase();
+                    return (
+                      <article className="suggested-traveler-row" key={traveler.id}>
+                        <Link to={`/profile/${traveler.id}`} className="suggested-traveler-profile">
+                          <Avatar src={traveler.profile_picture_url} alt={traveler.username} initials={initial} />
+                          <span>
+                            <strong>{traveler.full_name || traveler.username}</strong>
+                            <small>@{traveler.username}</small>
+                          </span>
+                        </Link>
+                        {Number.isFinite(traveler.mutual_count) && traveler.mutual_count > 0 && (
+                          <span className="suggested-mutual-count">{traveler.mutual_count} mutual {traveler.mutual_count === 1 ? 'connection' : 'connections'}</span>
+                        )}
+                        <FollowButton
+                          userId={traveler.id}
+                          isMe={traveler.is_me}
+                          initialIsFollowing={traveler.is_following}
+                        />
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          </aside>
+        </div>
       </main>
     </div>
   );

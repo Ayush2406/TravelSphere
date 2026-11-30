@@ -7,37 +7,43 @@
 /* ── 1. Global Tokens ─────────────────────────────────────────────── */
 :root {
   /* Editorial Palette */
-  --bg-canvas: #faf9f5;
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #f4f2ec;
-  --bg-surface-hover: #f0eee6;
+  --bg-canvas: #11170f;
+  --bg-surface: #1a2118;
+  --bg-surface-subtle: #232b20;
+  --bg-surface-hover: #2b3527;
+  --bg-surface-raised: #20281d;
 
   /* Deep Tones */
-  --text-primary: #121212;
-  --text-secondary: #4a4a4a;
-  --text-muted: #828282;
-  --text-faint: #b8b8b8;
-  --text-inverse: #ffffff;
+  --text-primary: #f1eddf;
+  --text-secondary: #c5c0ae;
+  --text-muted: #a6a591;
+  --text-faint: #818272;
+  --text-inverse: #151b13;
 
   /* Accent & Hairlines */
-  --accent-ink: #111827;
-  --accent-ocean: #0077b6;
-  --border-fine: #e6e3da;
-  --border-strong: #121212;
-  --border-subtle: #eeebe3;
+  --accent-ink: #eee8d8;
+  --accent-ocean: #b6be9e;
+  --accent-forest: #536246;
+  --accent-forest-hover: #657452;
+  --accent-sage: #a9b398;
+  --accent-gold: #b99b66;
+  --color-ivory: #f5f0e4;
+  --border-fine: rgba(226, 222, 204, 0.18);
+  --border-strong: rgba(226, 222, 204, 0.42);
+  --border-subtle: rgba(226, 222, 204, 0.11);
 
   /* Status */
-  --danger: #dc2626;
-  --danger-subtle: #fef2f2;
-  --success: #15803d;
+  --danger: #dfa08b;
+  --danger-subtle: rgba(112, 54, 42, 0.3);
+  --success: #b7c39e;
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   /* Subtle Shadows & Elevation */
-  --shadow-editorial: 0 16px 40px -12px rgba(18, 18, 18, 0.08);
-  --shadow-hover: 0 24px 50px -10px rgba(18, 18, 18, 0.14);
+  --shadow-editorial: 0 16px 40px -12px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 24px 50px -10px rgba(0, 0, 0, 0.4);
 
   /* Transitions */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
@@ -62,7 +68,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-canvas);
+  background: radial-gradient(ellipse at 50% -18%, rgba(76, 91, 58, 0.2), transparent 54%), var(--bg-canvas);
   color: var(--text-primary);
   line-height: 1.6;
   min-height: 100vh;
@@ -82,7 +88,7 @@ button, input, textarea {
   position: sticky;
   top: 0;
   width: 100%;
-  background: rgba(250, 249, 245, 0.94);
+  background: rgba(17, 23, 15, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-fine);
@@ -102,8 +108,16 @@ button, input, textarea {
 .editorial-brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 12px;
   text-decoration: none;
+}
+
+.brand-mark {
+  display: block;
+  width: 42px;
+  height: 34px;
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
 .brand-dot {
@@ -370,7 +384,7 @@ button, input, textarea {
 .editorial-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
-  border-color: #cbd5e1;
+  border-color: var(--border-strong);
 }
 
 .card-media-frame {
@@ -378,7 +392,7 @@ button, input, textarea {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background-color: #121212;
+  background-color: #171d14;
 }
 
 .card-media-link {
@@ -410,7 +424,7 @@ button, input, textarea {
   position: absolute;
   top: 1rem;
   left: 1rem;
-  background: rgba(250, 249, 245, 0.92);
+  background: rgba(26, 33, 24, 0.94);
   backdrop-filter: blur(8px);
   color: var(--text-primary);
   font-size: 0.72rem;
@@ -1116,6 +1130,8 @@ button, input, textarea {
     padding: 1rem 1.25rem;
   }
 
+  .brand-mark { width: 37px; height: 30px; }
+
   .editorial-nav-links {
     display: none;
   }
@@ -1158,7 +1174,7 @@ button, input, textarea {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: var(--bg-canvas);
+  background: radial-gradient(ellipse at 50% -20%, rgba(76, 91, 58, 0.16), transparent 52%), var(--bg-canvas);
 }
 
 .page-container {
@@ -1199,8 +1215,8 @@ button, input, textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #e6f4fa;
-  color: #0077b6;
+  background: rgba(83, 98, 70, 0.32);
+  color: var(--accent-sage);
   padding: 5px 14px;
   border-radius: 50px;
   font-size: 0.8rem;
@@ -1212,8 +1228,8 @@ button, input, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #e6f4fa;
-  color: #0077b6;
+  background: rgba(83, 98, 70, 0.32);
+  color: var(--accent-sage);
   font-size: 0.8rem;
   font-weight: 700;
   padding: 2px 10px;
@@ -1223,8 +1239,8 @@ button, input, textarea {
 .country-badge {
   display: inline-flex;
   align-items: center;
-  background: #caf0f8;
-  color: #023e8a;
+  background: rgba(83, 98, 70, 0.32);
+  color: var(--accent-sage);
   padding: 4px 12px;
   border-radius: 50px;
   font-size: 0.78rem;
@@ -1235,8 +1251,8 @@ button, input, textarea {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #e6f4fa;
-  color: #0077b6;
+  background: rgba(83, 98, 70, 0.32);
+  color: var(--accent-sage);
   padding: 4px 10px;
   border-radius: 50px;
   font-size: 0.8rem;
@@ -1273,8 +1289,8 @@ button, input, textarea {
   gap: 8px;
   width: 100%;
   padding: 0.85rem 1.5rem;
-  background-color: var(--text-primary);
-  color: #ffffff;
+  background-color: var(--accent-forest);
+  color: var(--color-ivory);
   font-size: 0.95rem;
   font-weight: 700;
   border: none;
@@ -1298,13 +1314,21 @@ button, input, textarea {
   justify-content: center;
   gap: 6px;
   padding: 0.5rem 1.15rem;
-  background-color: var(--text-primary);
-  color: #ffffff;
+  background-color: var(--accent-forest);
+  color: var(--color-ivory);
   font-size: 0.85rem;
   font-weight: 600;
-  border: none;
+  border: 1px solid var(--accent-forest);
   border-radius: 50px;
   cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.btn-primary-sm:hover:not(:disabled),
+.btn-primary-block:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent-forest-hover);
+  background-color: var(--accent-forest-hover);
 }
 
 .btn-secondary-sm {
@@ -1313,13 +1337,20 @@ button, input, textarea {
   justify-content: center;
   gap: 6px;
   padding: 0.5rem 1.15rem;
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
   color: var(--text-primary);
   font-size: 0.85rem;
   font-weight: 600;
   border: 1.5px solid var(--border-fine);
   border-radius: 50px;
   cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn-secondary-sm:hover:not(:disabled) {
+  border-color: var(--accent-sage);
+  background-color: var(--bg-surface-hover);
+  color: var(--text-primary);
 }
 
 .btn-danger-pill {
@@ -1332,7 +1363,7 @@ button, input, textarea {
   font-weight: 600;
   background: transparent;
   color: var(--danger);
-  border: 1px solid #fecaca;
+  border: 1px solid rgba(223, 160, 139, 0.34);
   cursor: pointer;
 }
 
@@ -1373,7 +1404,7 @@ button, input, textarea {
   border-radius: 10px;
   font-size: 0.95rem;
   color: var(--text-primary);
-  background-color: #ffffff;
+  background-color: var(--bg-surface-subtle);
   outline: none;
 }
 
@@ -1388,7 +1419,7 @@ button, input, textarea {
   border-radius: 10px;
   font-size: 0.95rem;
   color: var(--text-primary);
-  background-color: #ffffff;
+  background-color: var(--bg-surface-subtle);
   resize: vertical;
   min-height: 110px;
   outline: none;
@@ -1401,7 +1432,7 @@ button, input, textarea {
 }
 
 .form-card {
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-fine);
   border-radius: 16px;
   box-shadow: var(--shadow-editorial);
@@ -1416,7 +1447,7 @@ button, input, textarea {
   justify-content: center;
   padding: 2rem 1rem;
   background-color: var(--bg-surface-subtle);
-  border: 2px dashed #cbd5e1;
+  border: 1px dashed var(--border-strong);
   border-radius: 12px;
   cursor: pointer;
   text-align: center;
@@ -1431,7 +1462,7 @@ button, input, textarea {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--bg-surface-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1456,7 +1487,7 @@ button, input, textarea {
   align-items: center;
   justify-content: space-between;
   padding: 0.6rem 1rem;
-  background: #ffffff;
+  background: var(--bg-surface);
   border-top: 1px solid var(--border-fine);
 }
 
@@ -1471,7 +1502,7 @@ button, input, textarea {
 .auth-card {
   width: 100%;
   max-width: 440px;
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-fine);
   border-radius: 16px;
   box-shadow: var(--shadow-editorial);
@@ -1485,6 +1516,23 @@ button, input, textarea {
 .auth-brand-section {
   text-align: center;
   margin-bottom: 1.75rem;
+}
+
+.auth-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 0.65rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.auth-brand-icon {
+  display: block;
+  width: 38px;
+  height: 32px;
+  object-fit: contain;
 }
 
 .auth-brand-title {
@@ -1524,9 +1572,9 @@ button, input, textarea {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #dc2626;
+  background: var(--danger-subtle);
+  border: 1px solid rgba(223, 160, 139, 0.34);
+  color: var(--danger);
   padding: 0.75rem 1rem;
   border-radius: 8px;
   font-size: 0.875rem;
@@ -1602,7 +1650,7 @@ button, input, textarea {
 
 /* Profile page hero card */
 .profile-hero-card {
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-fine);
   border-radius: 16px;
   box-shadow: var(--shadow-editorial);
@@ -1686,7 +1734,7 @@ button, input, textarea {
 
 /* Destination detail hero */
 .destination-hero-card {
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-fine);
   border-radius: 16px;
   box-shadow: var(--shadow-editorial);
@@ -1704,7 +1752,7 @@ button, input, textarea {
 
 /* Post detail card */
 .post-detail-card {
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-fine);
   border-radius: 16px;
   box-shadow: var(--shadow-editorial);
@@ -1953,8 +2001,8 @@ button, input, textarea {
 }
 
 .post-action-btn.is-active {
-  border-color: var(--accent, #c86a4a);
-  color: var(--accent, #c86a4a);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
 }
 
 .post-action-btn:disabled {
@@ -2386,7 +2434,7 @@ button, input, textarea {
 
 .notification-row:hover,
 .notification-row.is-unread {
-  background: rgba(0, 119, 182, 0.045);
+  background: rgba(169, 179, 152, 0.08);
 }
 
 .notification-row.is-opening {
