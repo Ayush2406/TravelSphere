@@ -3,7 +3,7 @@
  *
  * All backend requests go through this module.
  *
- * - axios instance pre-configured with base URL and default headers.
+ * - axios instance pre-configured with the API base URL.
  * - Request interceptor attaches the JWT Bearer token on every request.
  * - Response interceptor handles errors globally (extended in Chunk 1).
  *
@@ -18,9 +18,8 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 const apiClient = axios.create({
   baseURL: BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  // Axios sets JSON headers for objects and multipart headers for FormData.
+  // Forcing JSON here serializes uploaded files as empty objects.
 });
 
 // Request interceptor - attach JWT token if present
