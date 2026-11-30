@@ -1,7 +1,9 @@
 ﻿import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { formatError } from '../utils/formatError';
+import './LoginPage.css';
 
 /**
  * LoginPage - Sign in to Travel Sphere.
@@ -11,6 +13,7 @@ export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
 
   const [form, setForm] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
@@ -41,113 +44,167 @@ export default function LoginPage() {
     }
   };
 
+  const enter = (delay = 0) => ({
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.62,
+      delay: shouldReduceMotion ? 0 : delay,
+      ease: [0.2, 0.75, 0.25, 1],
+    },
+  });
+
   return (
-    <div className="auth-wrapper">
-      <div className="auth-card">
-        {/* Brand header */}
-        <div className="auth-brand-section">
-          <Link to="/" className="auth-brand-logo">
-            <span className="auth-brand-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-                <path d="M2 12h20"></path>
-              </svg>
-            </span>
-            <span className="auth-brand-title">Travel Sphere</span>
+    <div className="travel-login-page">
+      <div className="travel-login-shell">
+        <motion.header className="travel-login-header" {...enter(0)}>
+          <Link to="/" className="travel-login-brand" aria-label="Travel Sphere home">
+            <span className="travel-login-brand-mark" aria-hidden="true">T</span>
+            <span>TRAVEL SPHERE</span>
           </Link>
-          <span className="auth-badge">Welcome back, explorer</span>
-          <h1 className="auth-heading">Sign in to your account</h1>
-          <p className="auth-subheading">
-            Connect with travelers, share stories, and explore the globe.
-          </p>
-        </div>
+          <span className="travel-login-header-note">PLAN · PROTECT · SAVE · DISCOVER</span>
+        </motion.header>
 
-        {/* Error notification */}
-        {error && (
-          <div className="auth-alert-error" role="alert">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-            <span>{error}</span>
-          </div>
-        )}
+        <main className="travel-login-main">
+          <section className="travel-login-intro" aria-labelledby="travel-login-title">
+            <motion.div className="travel-login-copy" {...enter(0.08)}>
+              <p className="travel-login-eyebrow"><span aria-hidden="true" /> A COMMUNITY FOR THE CURIOUS</p>
+              <h1 id="travel-login-title">Your next journey <em>begins here.</em></h1>
+              <p className="travel-login-description">
+                Discover destinations worth remembering and connect with travelers who make every place feel closer.
+              </p>
+            </motion.div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="auth-form" noValidate>
-          <div className="form-group">
-            <label className="form-label" htmlFor="username">
-              Username
-            </label>
-            <div className="input-wrapper">
-              <span className="input-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-              </span>
-              <input
-                id="username"
-                name="username"
-                type="text"
-                className="form-input with-icon"
-                placeholder="e.g. wanderlust_alex"
-                value={form.username}
-                onChange={handleChange}
-                autoComplete="username"
-                required
-              />
+            <motion.div
+              className="travel-login-orbit"
+              role="img"
+              aria-label="Travel Sphere orbital illustration"
+              {...enter(0.2)}
+            >
+              <motion.div
+                className="travel-login-ring travel-login-ring--outer"
+                aria-hidden="true"
+                animate={shouldReduceMotion ? { rotate: 0 } : { rotate: 360 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 78, repeat: Infinity, ease: 'linear' }}
+              >
+                <motion.span
+                  className="travel-login-marker travel-login-marker--gold"
+                  animate={shouldReduceMotion ? { scale: 1 } : { scale: [1, 1.14, 1], opacity: [0.72, 1, 0.72] }}
+                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+                />
+              </motion.div>
+              <motion.div
+                className="travel-login-ring travel-login-ring--middle"
+                aria-hidden="true"
+                animate={shouldReduceMotion ? { rotate: 0 } : { rotate: -360 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 64, repeat: Infinity, ease: 'linear' }}
+              >
+                <motion.span
+                  className="travel-login-marker travel-login-marker--sage"
+                  animate={shouldReduceMotion ? { scale: 1 } : { scale: [1, 1.18, 1] }}
+                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 5.4, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
+                />
+              </motion.div>
+              <motion.div
+                className="travel-login-ring travel-login-ring--inner"
+                aria-hidden="true"
+                animate={shouldReduceMotion ? { rotate: 0 } : { rotate: 360 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 54, repeat: Infinity, ease: 'linear' }}
+              >
+                <span className="travel-login-marker travel-login-marker--small" />
+              </motion.div>
+              <motion.div
+                className="travel-login-orbit-core"
+                aria-hidden="true"
+                animate={shouldReduceMotion ? { scale: 1 } : { scale: [1, 1.035, 1] }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <span>TS</span>
+              </motion.div>
+              <span className="travel-login-orbit-caption travel-login-orbit-caption--top" aria-hidden="true">GO FURTHER</span>
+              <span className="travel-login-orbit-caption travel-login-orbit-caption--bottom" aria-hidden="true">TOGETHER</span>
+            </motion.div>
+          </section>
+
+          <motion.section className="travel-login-form-section" aria-labelledby="travel-login-form-title" {...enter(0.16)}>
+            <div className="travel-login-form-heading">
+              <p className="travel-login-form-eyebrow">WELCOME BACK, EXPLORER</p>
+              <h2 id="travel-login-form-title">Sign in to your world.</h2>
+              <p>Continue discovering places, sharing stories and connecting with travelers.</p>
             </div>
-          </div>
 
-          <div className="form-group">
-            <label className="form-label" htmlFor="password">
-              Password
-            </label>
-            <div className="input-wrapper">
-              <span className="input-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-              </span>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                className="form-input with-icon"
-                placeholder="••••••••"
-                value={form.password}
-                onChange={handleChange}
-                autoComplete="current-password"
-                required
-              />
-            </div>
-          </div>
-
-          <button type="submit" className="btn-primary-block" disabled={submitting}>
-            {submitting ? (
-              <>
-                <span className="spinner-inline"></span>
-                <span>Signing in…</span>
-              </>
-            ) : (
-              <span>Sign in to Travel Sphere</span>
+            {error && (
+              <div className="travel-login-error" id="login-error" role="alert">
+                <span className="travel-login-error-mark" aria-hidden="true">!</span>
+                <span>{error}</span>
+              </div>
             )}
-          </button>
-        </form>
 
-        {/* Footer */}
-        <div className="auth-card-footer">
-          <p>
-            Don't have an account yet?{' '}
-            <Link to="/register" className="auth-accent-link">
-              Create an account
-            </Link>
-          </p>
-        </div>
+            <form onSubmit={handleSubmit} className="travel-login-form" noValidate>
+              <motion.div className="travel-login-field" {...enter(0.26)}>
+                <label htmlFor="username">Username</label>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  placeholder="Your username"
+                  value={form.username}
+                  onChange={handleChange}
+                  autoComplete="username"
+                  aria-describedby={error ? 'login-error' : undefined}
+                  required
+                />
+              </motion.div>
+
+              <motion.div className="travel-login-field" {...enter(0.34)}>
+                <label htmlFor="password">Password</label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  value={form.password}
+                  onChange={handleChange}
+                  autoComplete="current-password"
+                  aria-describedby={error ? 'login-error' : undefined}
+                  required
+                />
+              </motion.div>
+
+              <motion.button
+                type="submit"
+                className="travel-login-submit"
+                disabled={submitting}
+                {...enter(0.42)}
+                whileHover={shouldReduceMotion || submitting ? undefined : { y: -2 }}
+                whileTap={shouldReduceMotion || submitting ? undefined : { scale: 0.99 }}
+              >
+                {submitting ? (
+                  <>
+                    <span className="travel-login-spinner" aria-hidden="true" />
+                    <span>Signing in…</span>
+                  </>
+                ) : (
+                  <>
+                    <span>SIGN IN</span>
+                    <span className="travel-login-submit-arrow" aria-hidden="true">↗</span>
+                  </>
+                )}
+              </motion.button>
+            </form>
+
+            <p className="travel-login-register">
+              New to Travel Sphere?{' '}
+              <Link to="/register">Create an account</Link>
+            </p>
+          </motion.section>
+        </main>
+
+        <footer className="travel-login-footer" aria-hidden="true">
+          <span>DISCOVER DESTINATIONS</span><i />
+          <span>SHARE YOUR JOURNEY</span><i />
+          <span>FIND YOUR PEOPLE</span>
+        </footer>
       </div>
     </div>
   );

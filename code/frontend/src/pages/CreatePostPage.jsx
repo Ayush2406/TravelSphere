@@ -5,6 +5,7 @@ import { uploadImage } from '../api/uploads';
 import { searchDestinations } from '../api/destinations';
 import { formatError } from '../utils/formatError';
 import Navbar from '../components/Navbar';
+import './CreatePostPage.css';
 
 /**
  * CreatePostPage - Compose and publish a new travel story.
@@ -186,7 +187,7 @@ export default function CreatePostPage() {
     <div className="app-shell">
       <Navbar />
 
-      <main className="page-container narrow">
+      <main className="page-container narrow create-post-page">
         {/* Header */}
         <div className="page-header">
           <Link to="/feed" className="breadcrumb-back">

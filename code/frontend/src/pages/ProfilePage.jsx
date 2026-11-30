@@ -9,6 +9,7 @@ import Navbar from '../components/Navbar';
 import PostCard from '../components/PostCard';
 import Avatar from '../components/Avatar';
 import FollowButton from '../components/FollowButton';
+import './ProfilePage.css';
 
 /**
  * ProfilePage - Traveler profile on Travel Sphere.
@@ -279,7 +280,7 @@ export default function ProfilePage() {
     <div className="app-shell">
       <Navbar />
 
-      <main className="page-container">
+      <main className="page-container profile-page">
         {/* Loading */}
         {profileLoading && (
           <div className="skeleton-card">

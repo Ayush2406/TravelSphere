@@ -4,6 +4,7 @@ import { getSavedPosts } from '../api/users';
 import { formatError } from '../utils/formatError';
 import Navbar from '../components/Navbar';
 import PostCard from '../components/PostCard';
+import './SavedPage.css';
 
 const PAGE_SIZE = 20;
 

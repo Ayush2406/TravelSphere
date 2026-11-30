@@ -9,6 +9,7 @@ import Navbar from '../components/Navbar';
 import PostCard from '../components/PostCard';
 import Avatar from '../components/Avatar';
 import FollowButton from '../components/FollowButton';
+import './FeedPage.css';
 
 /**
  * FeedPage - Main social feed on Travel Sphere.
@@ -94,7 +95,7 @@ export default function FeedPage() {
     <div className="app-shell">
       <Navbar />
 
-      <main className="page-container">
+      <main className="page-container feed-page">
         {/* Welcome Context Banner */}
         <section className="feed-hero-banner">
           <div className="feed-hero-badge">

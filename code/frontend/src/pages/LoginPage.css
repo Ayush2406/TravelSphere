@@ -1,0 +1,445 @@
+.travel-login-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 76% 44%, rgba(212, 202, 177, 0.22), transparent 38%),
+    #f5f2ea;
+  color: #1b211d;
+}
+
+.travel-login-shell {
+  display: flex;
+  width: min(100%, 1480px);
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 6.7vw, 100px);
+}
+
+.travel-login-header {
+  display: flex;
+  min-height: 88px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(23, 27, 24, 0.15);
+}
+
+.travel-login-brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  color: #1b211d;
+  font: 800 0.72rem/1 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: 0.18em;
+  text-decoration: none;
+}
+
+.travel-login-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #24332b;
+  color: #f5f2ea;
+  font: 500 1.05rem/1 var(--font-display, Georgia, serif);
+  letter-spacing: 0;
+}
+
+.travel-login-header-note,
+.travel-login-eyebrow,
+.travel-login-form-eyebrow,
+.travel-login-footer {
+  font: 700 0.63rem/1.5 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.travel-login-header-note { color: #7a7d72; }
+
+.travel-login-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 108px);
+  padding: 48px 0 58px;
+}
+
+.travel-login-intro {
+  display: flex;
+  min-width: 0;
+  min-height: 590px;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(40px, 5vh, 54px);
+}
+
+.travel-login-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  flex: 0 0 auto;
+}
+
+.travel-login-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #77796f;
+}
+
+.travel-login-eyebrow > span {
+  width: 27px;
+  height: 1px;
+  flex: 0 0 27px;
+  background: #b28d5d;
+}
+
+.travel-login-copy h1 {
+  max-width: 740px;
+  margin: 0;
+  color: #1b211d;
+  font: 500 clamp(3.7rem, 6.4vw, 6.7rem)/0.94 var(--font-display, 'Playfair Display', Georgia, serif);
+  letter-spacing: -0.072em;
+}
+
+.travel-login-copy h1 em {
+  color: #657460;
+  font-weight: 400;
+}
+
+.travel-login-description {
+  max-width: 520px;
+  margin-top: 24px;
+  color: #666a60;
+  font: 400 clamp(1.02rem, 1.35vw, 1.18rem)/1.75 var(--font-display, 'Playfair Display', Georgia, serif);
+}
+
+.travel-login-orbit {
+  position: relative;
+  width: clamp(250px, 27vw, 350px);
+  max-width: 85%;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+
+.travel-login-ring {
+  position: absolute;
+  border: 1px solid rgba(68, 83, 68, 0.25);
+  border-radius: 50%;
+}
+
+.travel-login-ring--outer { inset: 1%; }
+.travel-login-ring--middle { inset: 15%; border-color: rgba(68, 83, 68, 0.31); }
+.travel-login-ring--inner { inset: 29%; border-color: rgba(68, 83, 68, 0.2); }
+
+.travel-login-marker {
+  position: absolute;
+  display: block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #f5f2ea;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(68, 83, 68, 0.34);
+}
+
+.travel-login-marker--gold { top: 13%; right: 18%; background: #b28d5d; }
+.travel-login-marker--sage { bottom: 16%; left: 9%; background: #657460; }
+.travel-login-marker--small { top: 20%; left: 1%; width: 7px; height: 7px; background: #b28d5d; }
+
+.travel-login-orbit-core {
+  position: absolute;
+  inset: 34%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(68, 83, 68, 0.28);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8e9a82, #455747 72%);
+  box-shadow: 0 22px 58px rgba(44, 58, 46, 0.16);
+  color: #f5f2ea;
+  font: italic 400 clamp(2rem, 3vw, 2.8rem)/1 var(--font-display, Georgia, serif);
+}
+
+.travel-login-orbit-caption {
+  position: absolute;
+  left: 50%;
+  color: #7d806f;
+  font: 700 0.54rem/1 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: 0.2em;
+  transform: translateX(-50%);
+}
+
+.travel-login-orbit-caption--top { top: -1%; }
+.travel-login-orbit-caption--bottom { bottom: -1%; }
+
+.travel-login-form-section {
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+  padding: 38px 0 40px clamp(38px, 4.5vw, 68px);
+  border-left: 1px solid rgba(23, 27, 24, 0.16);
+}
+
+.travel-login-form-heading { margin-bottom: 30px; }
+
+.travel-login-form-eyebrow {
+  margin-bottom: 14px;
+  color: #9a7b50;
+}
+
+.travel-login-form-heading h2 {
+  margin: 0;
+  color: #24332b;
+  font: 500 clamp(2.55rem, 3.3vw, 3.5rem)/1.03 var(--font-display, 'Playfair Display', Georgia, serif);
+  letter-spacing: -0.055em;
+}
+
+.travel-login-form-heading > p:last-child {
+  max-width: 420px;
+  margin-top: 14px;
+  color: #72746b;
+  font: 400 0.92rem/1.7 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.travel-login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border: 1px solid rgba(155, 74, 56, 0.25);
+  background: #f4e9e3;
+  color: #813d30;
+  font: 600 0.82rem/1.5 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.travel-login-error-mark {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.7rem;
+}
+
+.travel-login-form { display: grid; gap: 20px; }
+
+.travel-login-field { display: grid; gap: 8px; }
+
+.travel-login-field label {
+  color: #555c52;
+  font: 700 0.68rem/1.4 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.travel-login-field input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d4d0c4;
+  border-radius: 2px;
+  outline: none;
+  background: rgba(250, 248, 242, 0.68);
+  color: #26332b;
+  font: 500 0.92rem/1.4 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.travel-login-field input::placeholder { color: #9a9b92; font-weight: 400; }
+
+.travel-login-field input:hover { border-color: #aaa995; }
+
+.travel-login-field input:focus {
+  border-color: #455747;
+  background: rgba(255, 254, 249, 0.82);
+  box-shadow: 0 0 0 3px rgba(69, 87, 71, 0.11);
+}
+
+.travel-login-field input:focus-visible {
+  outline: 2px solid #b28d5d;
+  outline-offset: 3px;
+}
+
+.travel-login-submit {
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px;
+  padding: 0 20px;
+  border: 1px solid #293b30;
+  border-radius: 2px;
+  background: #293b30;
+  color: #f5f2ea;
+  cursor: pointer;
+  font: 800 0.7rem/1 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: 0.16em;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.travel-login-submit:hover:not(:disabled) {
+  border-color: #455747;
+  background: #455747;
+}
+
+.travel-login-submit:disabled { cursor: wait; opacity: 0.72; }
+
+.travel-login-submit:focus-visible {
+  outline: 2px solid #a37a49;
+  outline-offset: 4px;
+}
+
+.travel-login-submit-arrow { font-size: 1.1rem; font-weight: 500; }
+
+.travel-login-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(245, 242, 234, 0.45);
+  border-top-color: #f5f2ea;
+  border-radius: 50%;
+  animation: travel-login-spin 0.8s linear infinite;
+}
+
+@keyframes travel-login-spin { to { transform: rotate(360deg); } }
+
+.travel-login-register {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(23, 27, 24, 0.13);
+  color: #72746b;
+  font: 400 0.82rem/1.6 var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.travel-login-register a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  color: #293b30;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: rgba(41, 59, 48, 0.38);
+  text-underline-offset: 4px;
+}
+
+.travel-login-register a:hover { color: #657460; text-decoration-color: currentColor; }
+
+.travel-login-footer {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 38px);
+  border-top: 1px solid rgba(23, 27, 24, 0.15);
+  color: #858679;
+  font-size: 0.57rem;
+  text-align: center;
+}
+
+.travel-login-footer i { width: 3px; height: 3px; border-radius: 50%; background: #b28d5d; }
+
+.travel-login-brand:focus-visible,
+.travel-login-register a:focus-visible {
+  outline: 2px solid #a37a49;
+  outline-offset: 4px;
+}
+
+.travel-login-main[tabindex="-1"]:focus-visible {
+  outline: 2px solid #a37a49;
+  outline-offset: 5px;
+}
+
+@media (max-width: 1020px) {
+  .travel-login-main {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 0.95fr);
+    gap: 42px;
+  }
+
+  .travel-login-intro { min-height: 550px; gap: clamp(36px, 4.5vh, 48px); }
+  .travel-login-copy h1 { font-size: clamp(3.55rem, 6.4vw, 5.3rem); }
+  .travel-login-orbit { width: clamp(240px, 28vw, 300px); margin: 0 auto; }
+  .travel-login-form-section { padding-left: 38px; }
+}
+
+@media (max-width: 820px) {
+  .travel-login-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 48px 0 42px;
+  }
+
+  .travel-login-intro { display: contents; }
+  .travel-login-copy { order: 1; }
+  .travel-login-form-section {
+    order: 2;
+    max-width: none;
+    padding: 30px 0 26px;
+    border-top: 1px solid rgba(23, 27, 24, 0.16);
+    border-bottom: 1px solid rgba(23, 27, 24, 0.16);
+    border-left: 0;
+  }
+  .travel-login-orbit {
+    order: 3;
+    width: clamp(230px, 42vw, 300px);
+    max-width: 70%;
+    align-self: center;
+    margin: 8px auto 0;
+  }
+  .travel-login-copy h1 { max-width: 640px; font-size: clamp(3.5rem, 10vw, 5.5rem); }
+  .travel-login-description { max-width: 610px; }
+}
+
+@media (max-width: 520px) {
+  .travel-login-shell { padding: 0 22px; }
+  .travel-login-header { min-height: 72px; }
+  .travel-login-brand { gap: 9px; font-size: 0.62rem; letter-spacing: 0.14em; }
+  .travel-login-brand-mark { width: 30px; height: 30px; flex-basis: 30px; }
+  .travel-login-header-note { max-width: 120px; font-size: 0.48rem; letter-spacing: 0.11em; text-align: right; }
+  .travel-login-main { gap: 20px; padding: 42px 0 30px; }
+  .travel-login-eyebrow { gap: 9px; margin-bottom: 20px; font-size: 0.53rem; letter-spacing: 0.13em; }
+  .travel-login-eyebrow > span { width: 21px; flex-basis: 21px; }
+  .travel-login-copy h1 { font-size: clamp(3.3rem, 15.5vw, 4.8rem); }
+  .travel-login-description { margin-top: 17px; font-size: 1rem; }
+  .travel-login-form-section { padding: 25px 0 22px; }
+  .travel-login-form-heading { margin-bottom: 22px; }
+  .travel-login-form-heading h2 { font-size: clamp(2.35rem, 10vw, 3rem); }
+  .travel-login-form-heading > p:last-child { font-size: 0.84rem; }
+  .travel-login-form { gap: 16px; }
+  .travel-login-orbit { width: 220px; max-width: 68%; }
+  .travel-login-orbit-caption { font-size: 0.46rem; }
+  .travel-login-footer { min-height: 58px; justify-content: space-between; gap: 7px; font-size: 0.42rem; letter-spacing: 0.11em; }
+  .travel-login-footer i { display: none; }
+}
+
+@media (max-width: 370px) {
+  .travel-login-shell { padding: 0 17px; }
+  .travel-login-header-note { max-width: 100px; font-size: 0.43rem; }
+  .travel-login-copy h1 { font-size: 3.08rem; }
+  .travel-login-footer { font-size: 0.37rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .travel-login-field input,
+  .travel-login-submit { transition-duration: 0.01ms; }
+  .travel-login-spinner {
+    animation: none;
+    border-color: rgba(245, 242, 234, 0.65);
+    border-top-color: #f5f2ea;
+  }
+}
