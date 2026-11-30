@@ -30,6 +30,7 @@ os.environ["DATABASE_URL"] = test_url.render_as_string(hide_password=False)
 os.environ["DEBUG"] = "false"
 os.environ["JWT_SECRET"] = secrets.token_urlsafe(32)
 os.environ["MAP_API_ENABLED"] = "false"
+os.environ["STORAGE_BACKEND"] = "local"
 
 # Deliberately imported after DATABASE_URL is redirected. Legacy tests import
 # SessionLocal directly, so a get_db dependency override alone is insufficient.

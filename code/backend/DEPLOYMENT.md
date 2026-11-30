@@ -85,8 +85,8 @@ the image directory's initial permissions.
 
 Many hosting filesystems are ephemeral: without a persistent volume, restarts
 or releases can leave image URLs pointing to missing files. Preserve the volume
-across releases and include it in backups alongside PostgreSQL. Frontend image
-URLs must use the backend origin. No object-storage integration is implemented.
+across releases and include it in backups alongside PostgreSQL. Local image URLs must use the backend origin. Alternatively, enable Supabase
+Storage as described below to avoid relying on a Render disk.
 
 ## Geocoding operation
 
@@ -136,3 +136,57 @@ uv export --frozen --no-dev --no-emit-project --no-hashes \
 The first command calls `app.openapi()` and writes both API docs and schema;
 it performs no database queries or geocoding. Regenerate after contract changes
 and validate the exported schema matches the runtime app before release.
+
+## Supabase Storage for Render Free
+
+New uploads can be stored in Supabase instead of the service filesystem. This
+covers both post images and profile pictures through the existing authenticated
+`POST /api/uploads/images` endpoint. No database migration or frontend change is
+needed. The response remains `{"url": "..."}`, with an absolute HTTPS URL in
+Supabase mode. Existing `mediaUrl` leaves absolute URLs unchanged.
+
+1. In your Supabase project, open **Storage → New bucket**. Create
+   `travelsphere-images`, enable **Public bucket**, and restrict uploads to
+   JPEG (`image/jpeg`), PNG, WebP and GIF with a maximum of **5,242,880 bytes**.
+   Public is intentional: posts and profile photos are publicly visible in this
+   app. Anyone with an image URL can view it.
+2. In **Project Settings → API Keys**, create/copy a backend **secret key**
+   (`sb_secret_...`). A legacy **service_role** JWT key also works. Do not use
+   the publishable/anon key, your database password, or a TravelSphere JWT.
+3. On the **Render backend → Environment**, add:
+
+   | Key | Value |
+   | --- | --- |
+   | `STORAGE_BACKEND` | `supabase` |
+   | `SUPABASE_URL` | Your project origin, e.g. `https://YOUR_PROJECT_REF.supabase.co` (not the database/pooler URL) |
+   | `SUPABASE_STORAGE_KEY` | The backend secret key or legacy service_role key |
+   | `SUPABASE_STORAGE_BUCKET` | `travelsphere-images` |
+
+   Keep this key exclusively on the backend. Do not add it to Vercel or any
+   `VITE_*` variable, commit it, or include it in screenshots. The server key
+   bypasses Storage RLS; no anonymous/public upload policies are required.
+   Authentication and file validation remain enforced by the backend.
+4. Push the code changes yourself and deploy the updated backend. Setting these
+   variables on the old code will not enable cloud storage. Startup rejects
+   incomplete Supabase configuration. `STORAGE_BACKEND=local` is the default for
+   development and still returns `/uploads/images/...`.
+5. Upload a new photo. Confirm the upload response URL starts with
+   `https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/travelsphere-images/images/`
+   and the file appears in the bucket. Create a post and update a profile image;
+   verify both display. Restart/redeploy Render and verify these images still
+   load. Provider failures return a generic 503 (no secret/provider response
+   exposed); files are never silently saved locally when cloud mode is enabled.
+
+Existing posts keep their previous image URLs: this change only affects new
+uploads. Files already lost on Render cannot be recovered by this change;
+re-upload them. Existing surviving local files are not automatically migrated.
+Deleting a post or replacing an avatar does not delete the associated image
+object (matching the previous upload lifecycle); unused objects can accumulate
+and should be removed manually when safe. Track your Supabase Storage quota.
+For local-storage deployments, the earlier persistent-disk instructions still
+apply. Supabase mode requires no Render disk.
+
+References: [standard uploads](https://supabase.com/docs/guides/storage/uploads/standard-uploads),
+[public buckets](https://supabase.com/docs/guides/storage/buckets/fundamentals),
+[server keys and RLS](https://supabase.com/docs/guides/storage/security/access-control),
+[API keys](https://supabase.com/docs/guides/api/api-keys).

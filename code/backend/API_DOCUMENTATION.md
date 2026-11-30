@@ -1317,7 +1317,7 @@ Response **404** — Resource not found (notifications also hide resources owned
 
 Auth: **required**.
 
-multipart/form-data field file. JPEG/PNG/WebP/GIF MIME types only, maximum 5 MiB (5,242,880 bytes); mismatched filename extensions are normalized. MIME is checked; image bytes are not decoded. Prefix the backend origin when displaying the returned URL.
+multipart/form-data field file. JPEG/PNG/WebP/GIF MIME types only, maximum 5 MiB (5,242,880 bytes); mismatched filename extensions are normalized. MIME is checked; image bytes are not decoded. Local storage returns /uploads/images/... (prefix the backend origin); Supabase storage returns an absolute public HTTPS URL, used unchanged. External storage failures return 503; no local fallback.
 
 
 Request (multipart/form-data):
@@ -1370,6 +1370,15 @@ Response **400** — Invalid upload filename, MIME type, or size: invalid file t
 ```
 
 Other possible detail messages: `file too large`; `invalid file`.
+
+
+Response **503** — External image storage unavailable: image storage unavailable; please try again:
+
+```json
+{
+  "detail": "image storage unavailable; please try again"
+}
+```
 
 
 ## 23. GET /api/posts

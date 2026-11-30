@@ -43,6 +43,10 @@ precedence. Percent-encode special characters in database URL passwords.
 | `APP_NAME` | `TravelSphere` |
 | `FRONTEND_ORIGIN` | `http://localhost:5173`; comma-separated explicit origins accepted |
 | `UPLOAD_DIR` | Backend `uploads/`; relative overrides resolve against backend directory |
+| `STORAGE_BACKEND` | `local`; set `supabase` for durable cloud uploads |
+| `SUPABASE_URL` | HTTPS project origin; required in Supabase mode |
+| `SUPABASE_STORAGE_KEY` | Backend-only secret or legacy service_role key; required in Supabase mode |
+| `SUPABASE_STORAGE_BUCKET` | `travelsphere-images`; must exist and be public |
 | `MAP_API_ENABLED` | true; tests force false and mock external HTTP |
 | `MAP_API_URL` | `https://nominatim.openstreetmap.org/search` |
 | `MAP_API_USER_AGENT` | `TravelSphere/0.1 (travel destination enrichment)` |
@@ -53,7 +57,10 @@ control. Settings errors hide input values. CORS origins include scheme/port,
 without URL paths. Uploaded images are stored in `UPLOAD_DIR/images` and served
 at `/uploads/images/<uuid>.<extension>`; the frontend prefixes the backend
 origin. JPEG/PNG/WebP/GIF uploads are MIME-checked and limited to 5 MiB; image
-bytes are not decoded. Persistent storage is required across hosted restarts.
+bytes are not decoded. Local files need persistent storage across hosted restarts.
+Set `STORAGE_BACKEND=supabase` for durable cloud uploads on Render Free; see
+[Supabase setup](DEPLOYMENT.md#supabase-storage-for-render-free). Cloud uploads
+return absolute public URLs; the existing frontend supports these unchanged.
 
 ## Auth and contracts
 

@@ -1765,6 +1765,27 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "External image storage unavailable: image storage unavailable; please try again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ]
+                },
+                "example": {
+                  "detail": "image storage unavailable; please try again"
+                }
+              }
+            }
           }
         },
         "security": [

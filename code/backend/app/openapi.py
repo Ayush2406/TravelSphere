@@ -32,6 +32,8 @@ FORBIDDEN = {("delete", "/api/posts/{post_id}"), ("delete", "/api/comments/{comm
 
 def error_messages(key, code):
     method, path = key
+    if code == 503:
+        return ["image storage unavailable; please try again"]
     if code == 401:
         return ["invalid credentials" if path == "/api/auth/login" else "invalid token"]
     if code == 400:
@@ -79,6 +81,8 @@ def build_openapi(app):
                               "/api/uploads/images": "Invalid upload filename, MIME type, or size"}[path]
             if key in FORBIDDEN:
                 codes[403] = "Not permitted to delete this resource"
+            if key == ("post", "/api/uploads/images"):
+                codes[503] = "External image storage unavailable"
             if key in NOT_FOUND:
                 codes[404] = "Resource not found (notifications also hide resources owned by others)"
             for code, description in codes.items():
