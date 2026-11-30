@@ -82,17 +82,30 @@
   max-width: 100%;
 }
 
-.feed-sidebar-right .suggested-traveler-profile .avatar,
-.feed-sidebar-right .suggested-traveler-profile > :first-child {
-  flex-shrink: 0;
+.feed-sidebar-right .suggested-traveler-profile > img,
+.feed-sidebar-right .suggested-traveler-profile > .avatar-fallback {
+  display: flex;
+  flex: 0 0 36px;
+  width: 36px;
+  max-width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  overflow: hidden;
+  background: var(--bg-surface-subtle);
+}
+
+.feed-sidebar-right .suggested-traveler-profile > span:not(.avatar-fallback) {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .feed-sidebar-right .suggested-mutual-count {
-  padding-left: 44px;
+  padding-left: 48px;
 }
 
 .feed-sidebar-right .follow-button-wrap {
-  padding-left: 44px;
+  padding-left: 48px;
 }
 
 .feed-page .feed-hero-banner {
